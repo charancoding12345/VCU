@@ -116,6 +116,20 @@ void HIL_initParamTable(MotorController *mcm, PowerLimit *pl, LaunchControl *lc,
     HIL_ADD_PARAM("lck",        &(lc->k),                           TYPE_FLOAT4);
     HIL_ADD_PARAM("lcfilt",     &(lc->useFilter),                   TYPE_BOOL);
 
+    // Efficiency parameters
+HIL_ADD_PARAM("eftog",  &(eff->efficiencyToggle),   TYPE_BOOL);
+HIL_ADD_PARAM("efbudg", &(eff->energyBudget_kWh),   TYPE_FLOAT4);
+HIL_ADD_PARAM("efcary", &(eff->carryOverEnergy_kWh),TYPE_FLOAT4);
+HIL_ADD_PARAM("effin",  &(eff->finishedLap),        TYPE_BOOL);
+HIL_ADD_PARAM("eflap",  &(eff->lapCounter),         TYPE_UBYTE1);
+HIL_ADD_PARAM("efdist", &(eff->totalLapDistance_km),TYPE_FLOAT4);
+HIL_ADD_PARAM("eftstr", &(eff->timeInStraights_s),  TYPE_FLOAT4);
+HIL_ADD_PARAM("eftcrn", &(eff->timeInCorners_s),    TYPE_FLOAT4);
+
+
+
+}
+
     // Placeholders for WSS RPM and speed parameters
     //HIL_ADD_PARAM("fastestrearrpm",    &(wss->fastestRearRPM),          TYPE_FLOAT4);
     //HIL_ADD_PARAM("groundspeedrpm,     &(wss->groundSpeedRPM),          TYPE_FLOAT4);
@@ -129,9 +143,7 @@ void HIL_initParamTable(MotorController *mcm, PowerLimit *pl, LaunchControl *lc,
     // Regen parameters
     // !! Modify parameters as needed !!
 
-    // Efficiency parameters
-    // !! Modify parameters as needed !!
-}
+    
 
 // Parameter lookup function
 static ParamMapping* HIL_findParamByName(const char *name)
